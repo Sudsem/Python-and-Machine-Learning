@@ -1,0 +1,86 @@
+Concrete is the most important material in civil engineering. The concrete compressive strength is a highly nonlinear function of age and
+ingredients.
+Measurements for Cement, Blast Furnace Slag, Fly Ash, Water, Superplasticizer, Coarse Aggregate, and Fine Aggregate are all in units of kg / m^3 of concrete mixture.  The Age is measured in days. The Concrete Compressive Strength is measured in MPa.
+
+These data were downloaded from the UCI Machine Learning Repository ( https://archive.ics.uci.edu/ml/datasets/Concrete+Compressive+Strength).  
+
+The original source of the data is:  I-Cheng Yeh, "Modeling of strength of high performance concrete using artificial neural networks," Cement and Concrete Research, Vol. 28, No. 12, pp. 1797-1808 (1998).
+
+We are building a simple model of the form  y=𝛽0+𝛽1𝑥1+𝛽2𝑥2+𝛽3𝑥3+𝛽4𝑥4+𝛽5𝑥5+𝛽6𝑥6+𝛽7𝑥7+𝛽8𝑥8, where:
+
+After reading the data, you should use this code to change the column names.
+
+df.columns = ['Cement', 'Slag', 'FlyAsh', 'Water', 'Plasticizer',  'CoarseAgg', 'FineAgg', 'Age', 'Strength']
+
+ x1 is Concrete
+ x2 is Slag
+ x3 is FlyAsh
+ x4 is Water
+ x5 is Plasticizer
+ x6 is CoarseAgg
+ x7 is FineAgg
+ x8 is Age
+ and all of the 𝛽 values are determined by linear regression.
+Problem 1: Regression
+
+Develop a machine learning model that can predict the Concrete Compressive Strength for a particular concrete recipe given the quantities for input ingredients and a number of days (Age) for curing the concrete.
+
+This is a baseline model.  What we are primarily interested in here is:
+
+1. Making sure that the data is properly formatted for scikit-learn.
+2. Identifying and separating features (X) and target (y).
+3. Having a base score for the model that we can use to measure progress.
+4. Validating that we have enough data for both training and testing.
+5. Use at least 7 conventional machine learning algorithms and DEEP LEARNING (Tensorflow
+Keras or Pytorch) to predict Concrete Compressive Strength
+Problem 2: Classification
+Develop a machine learning model that can predict the ConcreteClass for a particular concrete recipe.
+Take concrete regression data and modify it to be suitable for  classification examples.# create new categorical targets
+Create new columns using the following functions
+def green_classifier(s):
+    """
+    Use numeric data to create a Green categorical feature.
+    """
+    if (s.Slag + s.FlyAsh < 150.0) and (s.Plasticizer < 10.0):
+        return "n/a"
+    else:
+        return "green"
+def strength_classifer(x):
+    """
+    Use numeric data to create a ConcreteClass categorical feature.  This is
+    based on "CIP 35
+Testing Compressive Strength of Concrete", National
+    Ready Mixed Concrete Association (www.nrmca.org), 2003 & 2014.
+    """
+    if x < 17.0:
+        return "non-structural"
+    elif x < 28.0:
+        return "residential"
+    elif x < 70.0:
+        return "commercial"
+    else:
+        return "high-strength"
+
+
+df["Green"] = df.apply(green_classifier, axis=1)
+df["ConcreteClass"] = df.Strength.apply(strength_classifer)
+
+# convert Plasticizer to text (the numeric values are embedded in Green)
+df.Plasticizer = df.Plasticizer.apply(lambda x: "yes" if x > 0 else "no")
+
+# remove Strength feature as replaced by categorical target ConcreteClass
+df.drop("Strength", axis=1, inplace=True)
+
+Develop a machine learning model that can predict the ConcreteClass
+
+for a particular concrete recipe given the quantities for input ingredients and a number of days (Age) for curing the concrete.
+
+This is a baseline model.  What we are primarily interested in here is:
+
+1. Making sure that the data is properly formatted for scikit-learn.
+2. Identifying and separating features (X) and target (y).
+3. Having a base score for the model that we can use to measure progress.
+4. Validating that we have enough data for both training and testing.
+5. Use at least 7 conventional machine learning algorithms and DEEP LEARNING
+(Tensorflow
+Keras or Pytorch)  to predict ConcreteClass
