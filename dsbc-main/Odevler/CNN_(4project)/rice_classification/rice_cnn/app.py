@@ -13,7 +13,6 @@ def load_model():
   base_dir = os.path.dirname(os.path.abspath(__file__))
   model_path = os.path.join(base_dir, "rice_cnn_model.keras")
   return tf.keras.models.load_model(model_path)
-    return tf.keras.models.load_model(MODEL_PATH)
 
 st.title("Pirinç Türü Sınıflandırması (CNN)")
 st.write("Sınıflandırmak istediğiniz pirinç görselini yükleyin.")
