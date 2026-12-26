@@ -1,0 +1,4 @@
+#Convolutional Neural Networks
+
+You can find all the instructions in the attached Jupyter Notebook file. You will upload 8 app.py files.
+4 of them will be CNN and 4 of them will be transfer learning.
