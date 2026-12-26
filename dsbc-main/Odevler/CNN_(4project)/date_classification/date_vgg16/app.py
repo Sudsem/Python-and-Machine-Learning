@@ -1,3 +1,4 @@
+import os
 import streamlit as st
 import tensorflow as tf
 import numpy as np
@@ -9,7 +10,9 @@ IMG_SIZE = (128, 128)
 
 @st.cache_resource
 def load_model():
-    return tf.keras.models.load_model(MODEL_PATH)
+  base_dir = os.path.dirname(os.path.abspath(__file__))
+  model_path = os.path.join(base_dir, "date_tl_vgg16.keras")
+  return tf.keras.models.load_model(model_path)
 
 st.title("Hurma Türü Sınıflandırma (Transfer Learning - VGG16)")
 st.write("Sınıflandırmak istediğiniz hurma görselini yükleyin.")

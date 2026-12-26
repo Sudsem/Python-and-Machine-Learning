@@ -1,3 +1,4 @@
+import os
 import streamlit as st
 import tensorflow as tf
 import numpy as np
@@ -19,7 +20,9 @@ CLASS_NAMES = [
 
 @st.cache_resource
 def load_model():
-    return tf.keras.models.load_model("fruit_veg_cnn_model.keras")
+  base_dir = os.path.dirname(os.path.abspath(__file__))
+  model_path = os.path.join(base_dir, "fruit_veg_cnn_model.keras")
+  return tf.keras.models.load_model(model_path)
 
 model = load_model()
 
