@@ -3,6 +3,7 @@ import pickle as pkl
 import numpy as np
 import streamlit as st
 import tensorflow as tf
+from huggingface_hub import hf_hub_download
 from numpy.linalg import norm
 from PIL import Image
 from sklearn.neighbors import NearestNeighbors
@@ -10,35 +11,28 @@ from tensorflow.keras.applications.resnet50 import ResNet50, preprocess_input
 from tensorflow.keras.layers import GlobalMaxPool2D
 from tensorflow.keras.preprocessing import image
 
-from huggingface_hub import hf_hub_download
+st.set_page_config(page_title="Moda Öneri Sistemi", layout="wide")
+st.title("Fashion Deep Learning Recommendation System")
+st.write("Bir ürün fotoğrafı yükleyin, benzer ürünler önerilsin.")
 
 REPO_ID = "Nexa34/fashion-recommendation-data"
 
 @st.cache_resource
-def dosyalari_getir():
+def model_ve_veri_yukle():
     features_path = hf_hub_download(repo_id=REPO_ID, filename="Images_features.pkl", repo_type="dataset")
     filenames_path = hf_hub_download(repo_id=REPO_ID, filename="filenames.pkl", repo_type="dataset")
-    return features_path, filenames_path
 
-features_path, filenames_path = dosyalari_getir()
-Image_features = pkl.load(open(features_path, 'rb'))
-filenames = pkl.load(open(filenames_path, 'rb'))
+    with open(features_path, "rb") as f:
+        image_features = np.array(pkl.load(f))
+    with open(filenames_path, "rb") as f:
+        filenames = pkl.load(f)
 
-st.set_page_config(page_title="Moda Öneri Sistemi", layout="wide")
-st.title("Fashion Deep Learning Recommendation System")
-st.write("Bir ürün fotoğrafı yükleyin,benzer ürünler önerilsin.")
-
-@st.cache_resource
-def model_ve_veri_yukle():
     base_model = ResNet50(weights="imagenet", include_top=False, input_shape=(224, 224, 3))
     base_model.trainable = False
     model = tf.keras.models.Sequential([
         base_model,
         GlobalMaxPool2D()
     ])
-
-    image_features = np.array(pkl.load(open("Images_features.pkl", "rb")))
-    filenames = pkl.load(open("filenames.pkl", "rb"))
 
     n_komsu = min(6, len(image_features))
     neighbors = NearestNeighbors(n_neighbors=n_komsu, algorithm="brute", metric="euclidean")
