@@ -50,6 +50,12 @@ def ozellik_cikar(img_pil, model):
 
 model, neighbors, filenames = model_ve_veri_yukle()
 
+import zipfile
+
+if not os.path.exists("images"):
+    zip_path = hf_hub_download(repo_id=REPO_ID, filename="images.zip", repo_type="dataset")
+    with zipfile.ZipFile(zip_path, "r") as zip_ref:
+        zip_ref.extractall(".")
 yuklenen_dosya = st.file_uploader("Bir kıyafet / ürün fotoğrafı yükleyin", type=["jpg", "jpeg", "png"])
 
 if yuklenen_dosya is not None:
