@@ -1,6 +1,11 @@
 # Fashion Deep Learning Recommendation System
 
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://python-and-machine-learning-aufpqj65qdjvjpeqmcnijn.streamlit.app/)
+
 Bu proje, **ResNet50** (Transfer Learning / özellik çıkarımı) ve **NearestNeighbors** (`brute`, `euclidean`) algoritmaları kullanarak yüklenen bir moda ürünü fotoğrafına görsel olarak en benzer ürünleri öneren bir derin öğrenme uygulamasıdır.
+
+## Canlı Uygulama
+Uygulamayı doğrudan buradan deneyebilirsiniz: [Moda Öneri Sistemi (Streamlit)](https://python-and-machine-learning-aufpqj65qdjvjpeqmcnijn.streamlit.app/)
 
 ## Kullanılan Teknolojiler
 - **Model:** ResNet50 (ImageNet ağırlıkları, GlobalMaxPool2D)
