@@ -10,6 +10,20 @@ from tensorflow.keras.applications.resnet50 import ResNet50, preprocess_input
 from tensorflow.keras.layers import GlobalMaxPool2D
 from tensorflow.keras.preprocessing import image
 
+from huggingface_hub import hf_hub_download
+
+REPO_ID = "Nexa34/fashion-recommendation-data"
+
+@st.cache_resource
+def dosyalari_getir():
+    features_path = hf_hub_download(repo_id=REPO_ID, filename="Images_features.pkl", repo_type="dataset")
+    filenames_path = hf_hub_download(repo_id=REPO_ID, filename="filenames.pkl", repo_type="dataset")
+    return features_path, filenames_path
+
+features_path, filenames_path = dosyalari_getir()
+Image_features = pkl.load(open(features_path, 'rb'))
+filenames = pkl.load(open(filenames_path, 'rb'))
+
 st.set_page_config(page_title="Moda Öneri Sistemi", layout="wide")
 st.title("Fashion Deep Learning Recommendation System")
 st.write("Bir ürün fotoğrafı yükleyin,benzer ürünler önerilsin.")
